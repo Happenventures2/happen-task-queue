@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happen Task Queue</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     LOGIN SCREEN
+     ════════════════════════════════════════════ -->
+<div id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="#32BDAE"/>
+        <path d="M12 14h6v12h-6zM22 10h6v16h-6z" fill="#fff" rx="2"/>
+        <path d="M12 20h16" stroke="#A2FFE1" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <h1>Happen Task Queue</h1>
+    </div>
+    <p class="sub">Happen Ventures · Internal Task Queue</p>
+    <div id="loginErr" class="login-err">Invalid username or password</div>
+    <label>Username</label>
+    <input type="text" id="loginUser" placeholder="Enter username" autocomplete="username">
+    <label>Password</label>
+    <input type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password">
+    <button class="login-btn" id="loginBtn">Sign In</button>
+    <a class="forgot-link" id="forgotLink">Forgot password?</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     FORGOT PASSWORD MODAL
+     ════════════════════════════════════════════ -->
+<div class="modal-overlay" id="forgotModal">
+  <div class="modal-card">
+    <h2>Reset Password</h2>
+    <p>Enter your username and we'll email a new password to the address on file.</p>
+    <label>Username</label>
+    <input type="text" id="forgotUser" placeholder="Enter username">
+    <div id="forgotErr" class="modal-err">Username not found</div>
+    <div id="forgotOk" class="modal-success"></div>
+    <div class="modal-btns">
+      <button class="mbtn-cancel" id="forgotCancel">Cancel</button>
+      <button class="mbtn-send" id="forgotSend">Send Reset Email</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     MAIN APP
+     ════════════════════════════════════════════ -->
+<div id="appScreen" style="display:none">
+
+  <!-- Sticky top bar: nav + queue info + filters -->
+  <div class="top-bar">
+    <div class="navbar">
+      <div class="nav-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#32BDAE"/>
+          <path d="M12 14h6v12h-6zM22 10h6v16h-6z" fill="#fff" rx="2"/>
+          <path d="M12 20h16" stroke="#A2FFE1" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Happen Task Queue</span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-user" id="navUser"></span>
+        <button class="nav-logout" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+    <div class="sticky-queue">
+      <div class="queue-row">
+        <div class="queue-left" id="filtersBar"></div>
+        <div class="queue-right">
+          <span class="q-stat q-done" id="qDone">0 done</span>
+          <span class="q-stat q-left" id="qLeft">0 left</span>
+        </div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="pBar" style="width:0%"></div></div>
+      <div class="kb-row">
+        <span class="kb"><kbd>A</kbd> Approve</span>
+        <span class="kb"><kbd>S</kbd> Skip 1d</span>
+        <span class="kb"><kbd>D</kbd> Skip 3d</span>
+        <span class="kb"><kbd>W</kbd> Skip 1w</span>
+        <span class="kb"><kbd>X</kbd> Cancel</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task cards render here -->
+  <div id="taskContainer"></div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT (separated by concern)
+     ════════════════════════════════════════════ -->
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/queue.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
